@@ -61,5 +61,8 @@
     "portable": {
       "artifactName": "Pigeonslip-Portable.${ext}"
     }
+  },
+  "overrides": {
+    "tar": "^8.1.1"
   }
 }
