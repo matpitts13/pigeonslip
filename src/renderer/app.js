@@ -366,7 +366,9 @@ async function printNow() {
     const p = await preparePrint();
     setStatus("Opening the print dialog… Choose your printer and keep the scale at 100% (Actual size).");
     const r = await window.api.print(p.id);
-    setStatus(r.printed ? "Sent to the printer." : r.reason === "cancelled" ? "" : `Didn't print: ${r.reason}`, !r.printed && r.reason !== "cancelled");
+    // printed is null in the web version: browsers don't say whether you printed or cancelled.
+    if (r.printed === null) setStatus("Print dialog closed. If the labels came out the wrong size, print again with Scale at 100% (Actual size).");
+    else setStatus(r.printed ? "Sent to the printer." : r.reason === "cancelled" ? "" : `Didn't print: ${r.reason}`, !r.printed && r.reason !== "cancelled");
   } catch (err) {
     setStatus(`Couldn't print: ${err instanceof Error ? err.message : err}`, true);
   } finally {

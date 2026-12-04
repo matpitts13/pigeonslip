@@ -4,3 +4,9 @@ dist/
 graphify-out/
 .design/
 *.log
+
+# Web build output (npm run build:web)
+site/app/
+site/shared/
+site/main/
+site/vendor/

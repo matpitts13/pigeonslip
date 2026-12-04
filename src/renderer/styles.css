@@ -414,6 +414,7 @@ select {
   position: relative;
   flex: none;
   width: var(--sheet-w, 340px);
+  max-width: 100%;
   aspect-ratio: var(--paper-ratio, 8.5 / 11);
   color: #1b1f24;
   background: #fff;

@@ -12,7 +12,9 @@
     "smoke": "node scripts/start.js --smoke",
     "test": "vitest run",
     "icon": "node scripts/build-icon.cjs",
-    "dist": "electron-builder --win --publish never"
+    "dist": "electron-builder --win --publish never",
+    "build:web": "node scripts/build-web.js",
+    "deploy": "npm run build:web && npx wrangler@4.160.0 deploy"
   },
   "engines": {
     "node": ">=22"

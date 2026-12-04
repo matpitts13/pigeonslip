@@ -1,0 +1,55 @@
+/* Web-only additions to the Pigeonslip page. The desktop app never loads this
+   file; the web build links it after styles.css and reuses that file's tokens. */
+
+/* The app name links back to the website. */
+.brand-link {
+  display: inherit;
+  align-items: inherit;
+  gap: inherit;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--r-sm);
+}
+
+.brand-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.drop-note {
+  margin: var(--s-3) 0 0;
+  font-size: var(--t-sm);
+  color: var(--text-2);
+}
+
+/* Slot for future "supplies that fit" links. Stays hidden until it has content. */
+.supplies {
+  margin-top: var(--s-5);
+}
+
+.supplies[hidden] {
+  display: none;
+}
+
+/* Phones and narrow windows: finger-sized controls (the desktop app is mouse-first). */
+@media (max-width: 860px) {
+  .brand-link,
+  .btn,
+  .feedback-btn,
+  .field select {
+    min-height: 44px;
+  }
+}
+
+/* Small phones: let the action buttons wrap instead of pushing the page sideways. */
+@media (max-width: 480px) {
+  .bar {
+    padding-inline: var(--s-4);
+  }
+  .bar-actions {
+    flex-wrap: wrap;
+  }
+  .bar-actions .btn {
+    white-space: nowrap;
+  }
+}

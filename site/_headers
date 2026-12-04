@@ -1,0 +1,8 @@
+# Response headers for Cloudflare static assets.
+# The web app's page sets its own Content-Security-Policy in a <meta> tag;
+# frame-ancestors only works as a real header, so it is added here to stop
+# other sites from framing the app.
+/app/*
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer

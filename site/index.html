@@ -4,19 +4,33 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Pigeonslip: print shipping labels at 4 × 6 in, two to a page</title>
-    <meta name="description" content="A free Windows app that trims TikTok Shop, eBay, Etsy and Pirate Ship label PDFs to the standard 4 × 6 in USPS size and fits as many as it can on each sheet." />
+    <meta name="description" content="Free, in your browser or for Windows: trim TikTok Shop, eBay, Etsy and Pirate Ship label PDFs to 4 × 6 in and print as many as fit on each sheet." />
     <link rel="canonical" href="https://pigeonslip.ravenburst.com/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#0e0f11" />
     <meta property="og:title" content="Pigeonslip" />
-    <meta property="og:description" content="Print shipping labels at 4 × 6 in, as many per sheet as fit. Free for Windows." />
+    <meta property="og:description" content="Print shipping labels at 4 × 6 in, as many per sheet as fit. Free, in your browser or for Windows." />
     <meta property="og:image" content="https://pigeonslip.ravenburst.com/pigeon.jpg" />
     <meta property="og:url" content="https://pigeonslip.ravenburst.com/" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/site.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Pigeonslip",
+        "url": "https://pigeonslip.ravenburst.com/",
+        "description": "Trims TikTok Shop, eBay, Etsy and Pirate Ship label PDFs to 4 × 6 in and prints as many as fit on each sheet.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Windows 10, Windows 11, Web browser",
+        "image": "https://pigeonslip.ravenburst.com/pigeon.jpg",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": { "@type": "Organization", "name": "Ravenburst", "url": "https://ravenburst.com/" }
+      }
+    </script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -37,8 +51,8 @@
             Drop them into Pigeonslip. It trims each one to the standard USPS 4 × 6 in size and fits as many as it can on each sheet.
           </p>
           <div class="actions">
-            <a class="btn btn-primary" href="https://github.com/matpitts13/pigeonslip/releases/latest/download/Pigeonslip-Portable.exe">Download for Windows</a>
-            <a class="btn" href="https://github.com/matpitts13/pigeonslip">Source code</a>
+            <a class="btn btn-primary" href="/app/">Open in your browser</a>
+            <a class="btn" href="https://github.com/matpitts13/pigeonslip/releases/latest/download/Pigeonslip-Portable.exe">Download for Windows</a>
             <a class="gps" href="https://www.google.com/preferences/source?q=pigeonslip.ravenburst.com">
               <img
                 src="/badges/google-preferred-source-dark.png"
@@ -48,7 +62,8 @@
               />
             </a>
           </div>
-          <p class="fine">Free and open source (MIT) for Windows 10 and 11. The download runs without installing; prefer an installer? <a href="https://github.com/matpitts13/pigeonslip/releases/latest/download/Pigeonslip-Setup.exe">Get the installer</a>.</p>
+          <p class="fine">The browser version needs no download or account, and your labels are never uploaded: everything happens on your computer.</p>
+          <p class="fine">Free and <a href="https://github.com/matpitts13/pigeonslip">open source</a> (MIT). The Windows app (Windows 10 and 11) runs without installing; prefer an installer? <a href="https://github.com/matpitts13/pigeonslip/releases/latest/download/Pigeonslip-Setup.exe">Get the installer</a>.</p>
           <p class="fine">The app isn't code-signed yet, so your browser or Windows may warn you. In the browser, choose <strong>Keep</strong>; if Windows says it protected your PC, choose <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
         </div>
         <div class="hero-art"><img src="/logo.svg" width="560" height="560" alt="Pigeonslip logo: a pigeon wearing a mail carrier's cap" /></div>
@@ -88,6 +103,7 @@
       <section class="private" aria-labelledby="private">
         <h2 id="private">Your labels stay on your computer</h2>
         <p>Pigeonslip has no network access, no accounts and no analytics. It only reads the files you give it and only writes the PDFs you save.</p>
+        <p>The browser version works the same way: it runs inside the page, so your label files are never sent anywhere.</p>
       </section>
     </main>
 
