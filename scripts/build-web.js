@@ -24,6 +24,10 @@ export const OUTPUT_DIRS = ["app", "shared", "main", "vendor"];
  * @type {[string, string][]}
  */
 const HTML_EDITS = [
+  // Cloudflare adds its Web Analytics script to every page it serves (visit
+  // counts, no cookies; see site/privacy.html). Allow only that one script.
+  // Its reports go to /cdn-cgi/rum on this site, which connect-src 'self' covers.
+  ["script-src 'self' 'wasm-unsafe-eval';", "script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com;"],
   [
     "<title>Pigeonslip</title>",
     [

@@ -104,12 +104,13 @@ describe("webHtml", () => {
     expect(html).toContain('<a class="brand-link" href="/"');
     expect(html).toContain("Nothing is uploaded.");
     expect(html).toMatch(/<aside class="supplies" id="supplies"[^>]* hidden>/);
-    // The page's own security policy survives unchanged.
-    expect(html).toContain("default-src 'none'; script-src 'self' 'wasm-unsafe-eval'");
+    // The page's own security policy survives, plus exactly one outside script: Cloudflare's visit counter.
+    expect(html).toContain("default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com; worker-src 'self';");
+    expect(html).not.toContain("unsafe-inline");
   });
 
   it("fails loudly when the desktop page no longer matches", () => {
-    expect(() => webHtml("<html><title>Something else</title></html>")).toThrow(/expected "<title>Pigeonslip<\/title>" once/);
+    expect(() => webHtml("<html><title>Something else</title></html>")).toThrow(/build-web: expected ".+" once in index.html, found it 0 times/);
   });
 });
 
