@@ -23,6 +23,13 @@ export const OUTPUT_DIRS = ["app", "shared", "main", "vendor"];
  * breaks the web build fails here instead of shipping a half-edited page.
  * @type {[string, string][]}
  */
+/** Other Flockton tools, linked from the app's side panel (new tab, so loaded labels stay). */
+const MORE_TOOLS = [
+  ["wrenslip", "Wrenslip", "prints packing slips"],
+  ["thankfinch", "Thankfinch", "makes thank-you stickers"],
+  ["sparrowtag", "Sparrowtag", "prints barcode labels"],
+];
+
 const HTML_EDITS = [
   // Cloudflare adds its Web Analytics script to every page it serves (visit
   // counts, no cookies; see site/privacy.html). Allow only that one script.
@@ -55,6 +62,18 @@ const HTML_EDITS = [
   [
     '<div class="sheets" id="sheets"></div>',
     '<div class="sheets" id="sheets"></div>\n        <aside class="supplies" id="supplies" aria-label="Shipping supplies" hidden></aside>',
+  ],
+  [
+    '<p class="status" id="status" role="status" aria-live="polite"></p>',
+    [
+      '<p class="status" id="status" role="status" aria-live="polite"></p>',
+      '        <nav class="more-tools" aria-label="More free tools">',
+      '          <p class="more-tools-title">More free tools for sellers</p>',
+      '          <ul>',
+      ...MORE_TOOLS.map(([host, name, what]) => `            <li><a href="https://${host}.ravenburst.com/" target="_blank" rel="noopener">${name}</a> ${what}</li>`),
+      '          </ul>',
+      '        </nav>',
+    ].join("\n"),
   ],
 ];
 

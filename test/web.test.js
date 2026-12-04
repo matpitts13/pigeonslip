@@ -104,6 +104,8 @@ describe("webHtml", () => {
     expect(html).toContain('<a class="brand-link" href="/"');
     expect(html).toContain("Nothing is uploaded.");
     expect(html).toMatch(/<aside class="supplies" id="supplies"[^>]* hidden>/);
+    expect(html).toMatch(/<nav class="more-tools" aria-label="More free tools">/);
+    expect(html.match(/href="https:\/\/[a-z]+\.ravenburst\.com\/" target="_blank" rel="noopener"/g)).toHaveLength(3);
     // The page's own security policy survives, plus exactly one outside script: Cloudflare's visit counter.
     expect(html).toContain("default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com; worker-src 'self';");
     expect(html).not.toContain("unsafe-inline");

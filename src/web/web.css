@@ -53,3 +53,39 @@
     white-space: nowrap;
   }
 }
+
+/* Links to the other Flockton tools, pinned to the bottom of the side panel. */
+.more-tools {
+  margin-top: auto;
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--line);
+  font-size: var(--t-sm);
+  color: var(--text-2);
+}
+
+.more-tools-title {
+  margin: 0 0 var(--s-1);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.more-tools ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.more-tools li {
+  padding: var(--s-1) 0;
+}
+
+.more-tools a {
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 860px) {
+  .more-tools a {
+    display: inline-block;
+    padding: 12px 0;
+  }
+}
