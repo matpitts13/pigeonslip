@@ -102,3 +102,14 @@
 .more-tools a:hover {
   color: var(--accent-hover);
 }
+
+/* The supplies and tools lists share the side panel with the label list. Let the whole
+   panel scroll instead of squeezing the label list down to one row. */
+.side {
+  overflow-y: auto;
+}
+
+.side .list {
+  flex: 0 0 auto;
+  overflow: visible;
+}
