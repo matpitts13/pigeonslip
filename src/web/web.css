@@ -109,7 +109,46 @@
   overflow-y: auto;
 }
 
+/* Nothing in the panel shrinks; it scrolls instead. */
+.side > * {
+  flex-shrink: 0;
+}
+
 .side .list {
   flex: 0 0 auto;
   overflow: visible;
+}
+
+/* Shown after a print or saved PDF (web only, never printed: the print CSS hides the app). */
+.after-print {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-4);
+  max-width: 70ch;
+  margin: 0 0 var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.after-print[hidden] {
+  display: none;
+}
+
+.after-print p {
+  margin: 0;
+}
+
+.after-print a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+.after-print-note {
+  display: block;
+  margin-top: var(--s-1);
+  font-size: var(--t-sm);
+  color: var(--text-2);
 }

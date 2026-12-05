@@ -5,6 +5,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { OUTPUT_DIRS, buildWeb, webHtml } from "../scripts/build-web.js";
 import { SUPPORT_EMAIL } from "../src/main/feedback.js";
 import { createWebApi } from "../src/web/api.js";
+import { withAfterPrint } from "../src/web/after-print.js";
 
 const PDF = new TextEncoder().encode("%PDF-1.7\n%%EOF");
 
@@ -95,6 +96,31 @@ describe("createWebApi", () => {
   });
 });
 
+describe("withAfterPrint", () => {
+  it("runs the callback after printing and after a saved PDF, never after a failure or an unsaved PDF", async () => {
+    let n = 0;
+    const api = withAfterPrint(
+      {
+        print: async () => ({ printed: null, reason: "" }),
+        savePdf: async (name) => (name === "no" ? { saved: false } : { saved: true, path: "x" }),
+        feedback: async () => ({ opened: true }),
+      },
+      () => n++,
+    );
+    expect(await api.print("letter")).toEqual({ printed: null, reason: "" });
+    expect(n).toBe(1);
+    await api.savePdf("labels");
+    expect(n).toBe(2);
+    await api.savePdf("no");
+    expect(n).toBe(2);
+    await api.feedback("bug");
+    expect(n).toBe(2);
+    const failing = withAfterPrint({ print: async () => { throw new Error("nope"); }, savePdf: async () => ({}) }, () => n++);
+    await expect(failing.print("letter")).rejects.toThrow("nope");
+    expect(n).toBe(2);
+  });
+});
+
 describe("webHtml", () => {
   it("adds the web-only pieces to the desktop page", async () => {
     const html = webHtml(await fs.readFile("src/renderer/index.html", "utf8"));
@@ -105,7 +131,8 @@ describe("webHtml", () => {
     expect(html).toContain("Nothing is uploaded.");
     // Amazon supply links: web version only, tagged, marked sponsored, with the required disclosure.
     const amazon = html.match(/href="https:\/\/www\.amazon\.com\/s\?k=[^"]+&amp;tag=flockton-20" target="_blank" rel="sponsored noopener"/g);
-    expect(amazon).toHaveLength(4);
+    expect(amazon).toHaveLength(6);
+    expect(html).toMatch(/<aside class="after-print" id="after-print"[^>]* hidden>/);
     expect(html).toContain("As an Amazon Associate I earn from qualifying purchases.");
     expect(html).toMatch(/<nav class="more-tools" aria-label="More free tools">/);
     expect(html.match(/href="https:\/\/[a-z]+\.ravenburst\.com\/" target="_blank" rel="noopener"/g)).toHaveLength(3);
@@ -139,6 +166,7 @@ describe("buildWeb", () => {
       "app/icon.svg",
       "app/main.js",
       "app/api.js",
+      "app/after-print.js",
       "app/version.js",
       "shared/compose.js",
       "shared/layout.js",
