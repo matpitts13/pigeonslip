@@ -30,6 +30,18 @@ const MORE_TOOLS = [
   ["sparrowtag", "Sparrowtag", "prints barcode labels"],
 ];
 
+/** Amazon Associates tag. Links are Amazon searches, so they never point at a listing that's gone. */
+export const AMAZON_TAG = "flockton-20";
+const amazon = (q) => `https://www.amazon.com/s?k=${encodeURIComponent(q).replace(/%20/g, "+")}&amp;tag=${AMAZON_TAG}`;
+
+/** Shipping supplies that fit Pigeonslip's layouts (web version only; never in the desktop app). */
+const SUPPLIES = [
+  ["half sheet shipping labels 8.5 x 5.5", "Half-sheet shipping labels", "one 4 × 6 label per half, nothing to cut"],
+  ["4x6 direct thermal shipping labels", "4 × 6 thermal label rolls", "for thermal label printers"],
+  ["4x6 thermal shipping label printer", "Thermal label printers", "no ink, fastest for lots of orders"],
+  ["clear packing list envelopes", "Clear packing-list pouches", "keep a paper label dry"],
+];
+
 const HTML_EDITS = [
   // Cloudflare adds its Web Analytics script to every page it serves (visit
   // counts, no cookies; see site/privacy.html). Allow only that one script.
@@ -60,13 +72,16 @@ const HTML_EDITS = [
     '<button type="button" class="btn" id="browse" title="Ctrl+O">Browse files…</button>\n          <p class="drop-note">Your labels stay on this computer. Nothing is uploaded.</p>',
   ],
   [
-    '<div class="sheets" id="sheets"></div>',
-    '<div class="sheets" id="sheets"></div>\n        <aside class="supplies" id="supplies" aria-label="Shipping supplies" hidden></aside>',
-  ],
-  [
     '<p class="status" id="status" role="status" aria-live="polite"></p>',
     [
       '<p class="status" id="status" role="status" aria-live="polite"></p>',
+      '        <section class="supplies" id="supplies" aria-labelledby="supplies-title">',
+      '          <p class="more-tools-title" id="supplies-title">Supplies that fit</p>',
+      '          <ul>',
+      ...SUPPLIES.map(([q, name, what]) => `            <li><a href="${amazon(q)}" target="_blank" rel="sponsored noopener">${name}</a> ${what}</li>`),
+      '          </ul>',
+      '          <p class="supplies-note">As an Amazon Associate I earn from qualifying purchases.</p>',
+      '        </section>',
       '        <nav class="more-tools" aria-label="More free tools">',
       '          <p class="more-tools-title">More free tools for sellers</p>',
       '          <ul>',

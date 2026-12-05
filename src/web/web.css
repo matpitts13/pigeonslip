@@ -22,14 +22,6 @@
   color: var(--text-2);
 }
 
-/* Slot for future "supplies that fit" links. Stays hidden until it has content. */
-.supplies {
-  margin-top: var(--s-5);
-}
-
-.supplies[hidden] {
-  display: none;
-}
 
 /* Phones and narrow windows: finger-sized controls (the desktop app is mouse-first). */
 @media (max-width: 860px) {
@@ -55,6 +47,7 @@
 }
 
 /* Links to the other Flockton tools, pinned to the bottom of the side panel. */
+.supplies,
 .more-tools {
   margin-top: auto;
   padding-top: var(--s-3);
@@ -69,23 +62,43 @@
   color: var(--text);
 }
 
+.supplies ul,
 .more-tools ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.supplies li,
 .more-tools li {
   padding: var(--s-1) 0;
 }
 
+.supplies a,
 .more-tools a {
+  color: var(--accent);
   text-underline-offset: 0.2em;
 }
 
 @media (max-width: 860px) {
+  .supplies a,
   .more-tools a {
     display: inline-block;
     padding: 12px 0;
   }
+}
+
+/* Supplies sit above the tools list; together they share the panel's spare space at the bottom. */
+.supplies + .more-tools {
+  margin-top: var(--s-4);
+}
+
+.supplies-note {
+  margin: var(--s-2) 0 0;
+
+}
+
+.supplies a:hover,
+.more-tools a:hover {
+  color: var(--accent-hover);
 }

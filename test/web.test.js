@@ -103,7 +103,10 @@ describe("webHtml", () => {
     expect(html.indexOf('src="main.js"')).toBeLessThan(html.indexOf('src="app.js"'));
     expect(html).toContain('<a class="brand-link" href="/"');
     expect(html).toContain("Nothing is uploaded.");
-    expect(html).toMatch(/<aside class="supplies" id="supplies"[^>]* hidden>/);
+    // Amazon supply links: web version only, tagged, marked sponsored, with the required disclosure.
+    const amazon = html.match(/href="https:\/\/www\.amazon\.com\/s\?k=[^"]+&amp;tag=flockton-20" target="_blank" rel="sponsored noopener"/g);
+    expect(amazon).toHaveLength(4);
+    expect(html).toContain("As an Amazon Associate I earn from qualifying purchases.");
     expect(html).toMatch(/<nav class="more-tools" aria-label="More free tools">/);
     expect(html.match(/href="https:\/\/[a-z]+\.ravenburst\.com\/" target="_blank" rel="noopener"/g)).toHaveLength(3);
     // The page's own security policy survives, plus exactly one outside script: Cloudflare's visit counter.
